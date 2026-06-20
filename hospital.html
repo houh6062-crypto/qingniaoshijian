@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>青鸟市第一人民医院 - 官方网站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ===== 全局重置 & 变量 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 现实医院常用的沉稳蓝绿色调 */
+            --primary: #005A9C; 
+            --primary-light: #1A75C2;
+            --primary-dark: #003F6E;
+            --secondary: #00A65A; /* 医疗绿 */
+            --accent: #FF6B00; /* 突出的橘红色 */
+            --bg-light: #F7F9FC;
+            --bg-white: #FFFFFF;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --text-light: #888888;
+            --border-color: #E0E5EC;
+            --shadow-sm: 0 2px 8px rgba(0, 90, 156, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 90, 156, 0.1);
+            --shadow-hover: 0 10px 30px rgba(0, 90, 156, 0.15);
+            --radius: 6px; /* 偏方形更稳重 */
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== 顶部通栏 ===== */
+        .top-bar {
+            background: #F1F4F8;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 40px;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .top-bar-left span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-bar-left i {
+            color: var(--primary);
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .top-bar-right a,
+        .top-bar-right .login-status {
+            color: var(--text-muted);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-bar-right a:hover {
+            color: var(--primary);
+        }
+
+        .accessibility-tools {
+            display: flex;
+            gap: 12px;
+            border-left: 1px solid #ddd;
+            padding-left: 18px;
+        }
+
+        .accessibility-tools i {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .accessibility-tools i:hover {
+            color: var(--primary);
+        }
+
+        /* 登录状态样式 */
+        .login-status .user-name {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .login-status .logout-link {
+            color: #999;
+            margin-left: 10px;
+            text-decoration: underline;
+        }
+        .login-status .logout-link:hover {
+            color: var(--accent);
+        }
+
+        /* ===== 主导航栏 ===== */
+        .navbar {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px; /* 增加高度，显得更大气 */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--primary);
+            font-size: 40px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .name {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            font-family: "SimHei", "黑体", sans-serif; /* 传统风格字体 */
+        }
+
+        .logo-text .sub {
+            font-size: 11px;
+            color: #666;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-links li {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            padding: 0 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -33px; /* 贴紧底部边框 */
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .nav-search {
+            margin-left: 20px;
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f9f9f9;
+        }
+        .nav-search input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 120px;
+            font-size: 14px;
+        }
+        .nav-search i {
+            color: #888;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== 头图 Banner ===== */
+        .banner {
+            height: 480px;
+            background-color: var(--primary-dark);
+            background-image: linear-gradient(rgba(0, 63, 110, 0.8), rgba(0, 63, 110, 0.8)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* 替换为医院建筑或医疗场景背景图 */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .banner .container {
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-content {
+            max-width: 600px;
+            padding-left: 20px;
+            border-left: 6px solid var(--secondary);
+        }
+
+        .banner-content h1 {
+            font-size: 46px;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-solid {
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            font-weight: bold;
+            font-size: 16px;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-solid:hover {
+            background: #008a4b;
+        }
+
+        .btn-outline-light {
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            font-weight: bold;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid #fff;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline-light:hover {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        /* ===== 快捷入口 (悬浮在Banner底部) ===== */
+        .quick-access {
+            background: var(--bg-white);
+            margin-top: -50px; /* 向上浮动 */
+            position: relative;
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius);
+        }
+
+        .quick-access .container {
+            display: flex;
+            padding: 0; /* 覆盖默认padding */
+        }
+
+        .quick-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 30px 10px;
+            transition: var(--transition);
+            flex: 1;
+            border-right: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .quick-item:last-child {
+            border-right: none;
+        }
+
+        .quick-item:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .quick-item i {
+            font-size: 36px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .quick-item:hover i {
+            color: #fff;
+        }
+
+        .quick-item strong {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* ===== 页面区块通用样式 ===== */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-alt {
+            background: var(--bg-white);
+        }
+
+        .section-gray {
+            background: var(--bg-light);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .section-header-left h2 {
+            font-size: 28px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header-left h2 i {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .section-header-right a {
+            color: var(--text-light);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .section-header-right a:hover {
+            color: var(--primary);
+        }
+
+        /* ===== 科室导航 ===== */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .dept-card {
+            background: var(--bg-white);
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .dept-card:hover {
+            background: #f0f7ff;
+            transform: scale(1.02);
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .dept-card i {
+            font-size: 28px;
+            color: var(--primary-light);
+        }
+
+        .dept-card h5 {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        /* ===== 新闻公告区 (左右布局) ===== */
+        .news-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+
+        .news-main {
+            flex: 1.2;
+            position: relative;
+        }
+
+        .news-main img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: var(--radius);
+        }
+
+        .news-main .news-main-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 15px 20px;
+            border-bottom-left-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .news-list-area {
+            flex: 1;
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-list li {
+            border-bottom: 1px dashed var(--border-color);
+            padding: 15px 0;
+        }
+
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+
+        .news-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .news-list a:hover .news-title {
+            color: var(--primary);
+        }
+
+        .news-title {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        .news-date {
+            color: var(--text-light);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* ===== 专家团队 ===== */
+        .expert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .expert-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .expert-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .expert-photo {
+            width: 100%;
+            height: 260px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .expert-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .expert-info {
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid var(--primary);
+        }
+
+        .expert-info h5 {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .expert-info .title {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 5px 0 10px;
+            display: block;
+        }
+
+        .expert-info .btn-booking {
+            display: inline-block;
+            padding: 6px 20px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .expert-info .btn-booking:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: var(--primary-dark);
+            color: #b0c4de;
+            padding: 50px 0 20px;
+            font-size: 14px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .footer-logo i {
+            font-size: 30px;
+        }
+
+        .footer-info p {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-links h6 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h6::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ================================================================
+           ✅ 登录模态框样式
+           ================================================================ */
+        .login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); z-index: 99999;
+            display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .login-overlay.show { display: flex; }
+        .login-overlay.fade-in { opacity: 1; }
+
+        .login-modal {
+            background: #fff; border-top: 4px solid var(--primary); border-radius: 4px;
+            padding: 30px; width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .login-modal .close-btn {
+            position: absolute; top: 10px; right: 15px; font-size: 20px; color: #999;
+            background: none; border: none; cursor: pointer;
+        }
+
+        .login-modal h3 { font-size: 20px; color: var(--primary-dark); margin-bottom: 20px; text-align: center; border-bottom: 1px dashed #eee; padding-bottom: 15px;}
+        
+        .login-modal .form-group { margin-bottom: 15px; }
+        .login-modal .form-group label { display: block; font-size: 14px; margin-bottom: 5px; color: #555;}
+        .login-modal .form-group input {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none;
+        }
+        .login-modal .form-group input:focus { border-color: var(--primary); }
+
+        .login-modal .error-msg {
+            color: #e63935; font-size: 13px; margin-bottom: 15px; text-align: center; display: none;
+        }
+
+        .login-modal .btn-login {
+            width: 100%; padding: 12px; background: var(--primary); color: #fff;
+            border: none; border-radius: 4px; font-size: 16px; cursor: pointer;
+        }
+
+        /* ===== Toast 提示 ===== */
+        .toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.8); color: #fff; padding: 12px 24px;
+            border-radius: 4px; font-size: 14px; z-index: 999999; display: none;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .news-wrapper { flex-direction: column; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+            .quick-access .container { flex-wrap: wrap; }
+            .quick-item { flex: 1 1 30%; border: 1px solid #eee; }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .nav-links, .nav-search { display: none; }
+            .menu-toggle { display: block; }
+            .banner { height: 300px; }
+            .banner-content h1 { font-size: 32px; }
+            .footer-top { grid-template-columns: 1fr; }
+            .quick-item { flex: 1 1 45%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span>欢迎访问青鸟市第一人民医院官方网站！</span>
+                <span><i class="fas fa-phone-alt"></i> 24h急救/服务热线：0532-8888-6666</span>
+            </div>
+            <div class="top-bar-right">
+                <span class="login-status" id="loginStatus"></span>
+                <div class="accessibility-tools">
+                    <i class="fas fa-font" title="字号调整"></i>
+                    <i class="fas fa-adjust" title="对比度调整"></i>
+                    <i class="fas fa-sitemap" title="网站地图"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-hospital-symbol logo-icon"></i>
+                <div class="logo-text">
+                    <span class="name">青鸟市第一人民医院</span>
+                    <span class="sub">QINGNIAO FIRST PEOPLE'S HOSPITAL</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#departments">科室导航</a></li>
+                <li><a href="#experts">专家介绍</a></li>
+                <li><a href="#news">新闻动态</a></li>
+                <li><a href="#guide">就医指南</a></li>
+            </ul>
+            <div class="nav-search">
+                <input type="text" placeholder="站内搜索..." />
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="banner" id="home">
+        <div class="container">
+            <div class="banner-content">
+                <h1>厚德精医 · 仁爱济世</h1>
+                <p>青鸟市第一人民医院建建于1920年，是一所集医疗、教学、科研、急救、预防保健和康复为一体的大型综合性三级甲等医院。</p>
+                <div class="banner-buttons">
+                    <button class="btn-solid"><i class="far fa-calendar-check"></i> 预约挂号</button>
+                    <button class="btn-outline-light"><i class="fas fa-file-medical-alt"></i> 报告查询</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quick-access">
+        <div class="container">
+            <a href="#" class="quick-item">
+                <i class="far fa-calendar-alt"></i>
+                <strong>预约挂号</strong>
+            </a>
+            <a href="#" class="quick-item">
+                <i class="fas fa-user-md"></i>
+                <strong>专家出诊</strong>
+            </a>
+            <a href="#" class="quick-item">
+                <i class="fas fa-vial"></i>
+                <strong>检验报告</strong>
+            </a>
+            <a href="#" class="quick-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <strong>院内导航</strong>
+            </a>
+            <a href="#" class="quick-item">
+                <i class="fas fa-ambulance"></i>
+                <strong>急诊急救</strong>
+            </a>
+        </div>
+    </div>
+
+    <section class="section section-alt" id="news">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2><i class="far fa-newspaper"></i> 医院动态</h2>
+                </div>
+                <div class="section-header-right">
+                    <a href="#">更多新闻 <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="news-wrapper">
+                <div class="news-main">
+                    <img src="hospital\beijing.jpg" alt="新闻图">
+                    <div class="news-main-title">我院成功举办2026年青鸟市医学高层论坛会议</div>
+                </div>
+                <div class="news-list-area">
+                    <ul class="news-list">
+                        <li>
+                            <a href="#">
+                                <span class="news-title">市卫健委领导莅临我院开展“三甲”复审指导工作</span>
+                                <span class="news-date">2026-06-18</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="news-title">我院心血管内科成功实施首例高难度TAVR微创手术</span>
+                                <span class="news-date">2026-06-15</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="news-title">【就诊须知】关于端午节期间门急诊工作安排的通知</span>
+                                <span class="news-date">2026-06-12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="news-title">我院被正式授予“全国脑卒中综合防治中心”称号</span>
+                                <span class="news-date">2026-06-08</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="news-title">党建引领 | 院党委组织党员干部开展下乡义诊慰问活动</span>
+                                <span class="news-date">2026-06-05</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-gray" id="departments">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2><i class="fas fa-sitemap"></i> 重点科室</h2>
+                </div>
+            </div>
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h5>心血管内科 <span style="font-size: 12px; color: #e63935; border: 1px solid #e63935; padding: 1px 4px; border-radius: 3px; margin-left: 5px;">国家级</span></h5>
+                </div>
+                <div class="dept-card">
+                    <i class="fas fa-brain"></i>
+                    <h5>神经外科 <span style="font-size: 12px; color: #e63935; border: 1px solid #e63935; padding: 1px 4px; border-radius: 3px; margin-left: 5px;">国家级</span></h5>
+                </div>
+                <div class="dept-card"><i class="fas fa-bone"></i><h5>骨科中心</h5></div>
+                <div class="dept-card"><i class="fas fa-lungs"></i><h5>呼吸与危重症科</h5></div>
+                <div class="dept-card"><i class="fas fa-stomach"></i><h5>消化内科</h5></div>
+                <div class="dept-card"><i class="fas fa-baby"></i><h5>妇产科</h5></div>
+                <div class="dept-card"><i class="fas fa-child"></i><h5>儿科中心</h5></div>
+                <div class="dept-card"><i class="fas fa-eye"></i><h5>眼科</h5></div>
+                <div class="dept-card"><i class="fas fa-tooth"></i><h5>口腔科</h5></div>
+                <div class="dept-card"><i class="fas fa-x-ray"></i><h5>医学影像科</h5></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="experts">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2><i class="fas fa-user-md"></i> 知名专家</h2>
+                </div>
+                <div class="section-header-right">
+                    <a href="#">查看全部专家 <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+            <div class="expert-grid">
+                <div class="expert-card">
+                    <div class="expert-photo"><img src="hospital\chenguodong.png" alt="陈国栋" onerror="this.src='https://via.placeholder.com/240x260?text=Photo'"/></div>
+                    <div class="expert-info">
+                        <h5>陈国栋</h5>
+                        <span class="title">眼科 · 主任医师 / 教授</span>
+                        <a href="#" class="btn-booking">查看排班</a>
+                    </div>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-photo"><img src="hospital\linqingya.png" alt="林清雅" onerror="this.src='https://via.placeholder.com/240x260?text=Photo'"/></div>
+                    <div class="expert-info">
+                        <h5>林清雅</h5>
+                        <span class="title">神经外科 · 副主任医师</span>
+                        <a href="#" class="btn-booking">查看排班</a>
+                    </div>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-photo"><img src="hospital\wangzhenhua.png" alt="王振华" onerror="this.src='https://via.placeholder.com/240x260?text=Photo'"/></div>
+                    <div class="expert-info">
+                        <h5>王振华</h5>
+                        <span class="title">骨科 · 主任医师 / 博士生导师</span>
+                        <a href="#" class="btn-booking">查看排班</a>
+                    </div>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-photo"><img src="hospital\zhaoyaqin.png" alt="赵雅琴" onerror="this.src='https://via.placeholder.com/240x260?text=Photo'"/></div>
+                    <div class="expert-info">
+                        <h5>赵雅琴</h5>
+                        <span class="title">妇产科 · 主任医师</span>
+                        <a href="#" class="btn-booking">查看排班</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-hospital-symbol"></i> 青鸟市第一人民医院
+                    </div>
+                    <p><i class="fas fa-map-marker-alt"></i> 地址：青鸟市市南区海滨大道 188 号</p>
+                    <p><i class="fas fa-phone"></i> 电话：0532-8888-6666 (总机)</p>
+                    <p><i class="fas fa-bus"></i> 交通：地铁2号线至“市第一医院”站</p>
+                </div>
+                <div class="footer-links">
+                    <h6>就诊服务</h6>
+                    <ul>
+                        <li><a href="#">预约挂号</a></li>
+                        <li><a href="#">门诊排班</a></li>
+                        <li><a href="#">检查须知</a></li>
+                        <li><a href="#">住院指南</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h6>关于医院</h6>
+                    <ul>
+                        <li><a href="#">医院简介</a></li>
+                        <li><a href="#">院容院貌</a></li>
+                        <li><a href="#">来院导航</a></li>
+                        <li><a href="#">人才招聘</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links" style="text-align: center;">
+                    <h6>关注微信公众号</h6>
+                    <img src="https://via.placeholder.com/100x100?text=QR+Code" alt="公众号" style="margin:0 auto; border: 3px solid #fff;">
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 青鸟市第一人民医院 版权所有 ｜ 鲁ICP备 2026xxxxxx 号 ｜ 鲁卫网审[2026]第xxx号</p>
+                <p style="margin-top: 5px; color: #888;">本网站信息仅供参考，不作为诊断及医疗依据</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="login-overlay" id="loginOverlay" onclick="closeLoginModalOutside(event)">
+        <div class="login-modal" id="loginModal" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3><i class="fas fa-user-tie" style="color:var(--primary); margin-right:8px;"></i>内部人员登录系统</h3>
+
+            <div class="form-group">
+                <label>职工工号</label>
+                <input type="text" id="loginUsername" placeholder="请输入职工工号" />
+            </div>
+            <div class="form-group">
+                <label>系统密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码" />
+            </div>
+
+            <div class="error-msg" id="loginError"></div>
+
+            <button class="btn-login" onclick="handleLogin()">登录</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ======= 阻止默认空链接跳转页面顶部 =======
+        document.querySelectorAll('a[href="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+
+        // ======= 导航栏点击切换下划线 =======
+        const navAnchorLinks = document.querySelectorAll('#navLinks a');
+        navAnchorLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // 移除所有链接的 active 状态
+                navAnchorLinks.forEach(nav => nav.classList.remove('active'));
+                // 为当前点击的链接添加 active 状态
+                this.classList.add('active');
+            });
+        });
+
+        // ======= 移动端菜单 =======
+        const toggle = document.getElementById('menuToggle');
+        const navLinksElement = document.getElementById('navLinks');
+        //... (保留原有基础交互)
+
+        // ======= 登录功能 =======
+        const VALID_USERNAME = 'hhr1337';
+        const VALID_PASSWORD = 'hhr2004';
+        const STORAGE_KEY = 'hospitalUser';
+
+        let currentUser = localStorage.getItem(STORAGE_KEY) || null;
+
+        const loginStatusEl = document.getElementById('loginStatus');
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginError = document.getElementById('loginError');
+
+        function updateLoginStatus() {
+            if (currentUser) {
+                loginStatusEl.innerHTML = `
+                    <span class="user-name"><i class="fas fa-user-md"></i> ${currentUser}医师</span>
+                    <a href="javascript:void(0)" class="logout-link" onclick="logout()">[安全退出]</a>
+                `;
+            } else {
+                loginStatusEl.innerHTML = `
+                    <a href="javascript:void(0)" onclick="showLoginModal()">
+                        <i class="fas fa-lock"></i> 职工登录
+                    </a>
+                `;
+            }
+        }
+
+        function showLoginModal() {
+            if (currentUser) return;
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            loginError.style.display = 'none';
+            loginOverlay.classList.add('show');
+            setTimeout(() => { loginOverlay.classList.add('fade-in'); }, 10);
+        }
+
+        function closeLoginModal() {
+            loginOverlay.classList.remove('fade-in');
+            setTimeout(() => { loginOverlay.classList.remove('show'); }, 300);
+        }
+
+        function closeLoginModalOutside(e) {
+            if (e.target === loginOverlay) closeLoginModal();
+        }
+
+        function handleLogin() {
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value.trim();
+
+            if (u === VALID_USERNAME && p === VALID_PASSWORD) {
+                loginError.style.display = 'none';
+                currentUser = '庞盛明'; // 登录后显示庞盛明
+                localStorage.setItem(STORAGE_KEY, currentUser);
+                updateLoginStatus();
+                showToast('登录成功，欢迎访问青鸟市一院内网系统');
+                closeLoginModal();
+            } else {
+                loginError.innerHTML = '<i class="fas fa-times-circle"></i> 工号或密码错误，请联系信息科';
+                loginError.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem(STORAGE_KEY);
+            updateLoginStatus();
+            showToast('已注销登录');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        }
+
+        updateLoginStatus();
+    </script>
+</body>
+</html>

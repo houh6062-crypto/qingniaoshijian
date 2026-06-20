@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仁爱医院 - 官方网站</title>
+    <style>
+        /* ===== 全局复古风格重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            font-family: "SimSun", "宋体", serif;
+            font-size: 14px;
+            color: #1a1a1a;
+            line-height: 1.6;
+            /* 经典的背景纹理（仿古早网页） */
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(173, 216, 230, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(144, 238, 144, 0.10) 0%, transparent 50%);
+            min-height: 100vh;
+            padding: 10px 0;
+        }
+
+        /* ===== 主容器 - 表格布局（复古灵魂） ===== */
+        .main-table {
+            width: 1000px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border: 3px solid #1a5276;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== 顶部横幅 ===== */
+        .header-cell {
+            background: linear-gradient(180deg, #1a5276 0%, #2980b9 60%, #1a5276 100%);
+            padding: 18px 25px 15px 25px;
+            border-bottom: 4px solid #f1c40f;
+            text-align: center;
+        }
+
+        .header-cell .hospital-name {
+            font-size: 38px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 3px 3px 0 #0e2f47, 5px 5px 0 rgba(0, 0, 0, 0.2);
+            letter-spacing: 6px;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        .header-cell .hospital-sub {
+            font-size: 15px;
+            color: #f1c40f;
+            letter-spacing: 4px;
+            margin-top: 4px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-cell .hospital-slogan {
+            font-size: 13px;
+            color: #d4e6f1;
+            margin-top: 6px;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 2px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== 导航栏 ===== */
+        .nav-cell {
+            background: linear-gradient(180deg, #2c3e50, #1a252f);
+            padding: 0;
+            border-bottom: 3px solid #f39c12;
+        }
+
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .nav-table td {
+            padding: 0;
+            text-align: center;
+            border-right: 1px solid #3d566e;
+        }
+
+        .nav-table td:last-child {
+            border-right: none;
+        }
+
+        .nav-table a {
+            display: block;
+            padding: 10px 22px;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            font-family: "SimHei", "黑体", sans-serif;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-table a:hover {
+            background-color: #f39c12;
+            color: #1a252f;
+            text-shadow: none;
+        }
+
+        .nav-table a.active {
+            background-color: #e67e22;
+            color: #fff;
+        }
+
+        /* ===== 搜索栏 + 登录（关键区域） ===== */
+        .toolbar-cell {
+            background-color: #eaf2f8;
+            padding: 8px 15px;
+            border-bottom: 2px solid #a9cce3;
+            text-align: right;
+        }
+
+        .toolbar-inner {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ---- 搜索框（复古风格） ---- */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #ffffff;
+            border: 2px solid #7f8c8d;
+            padding: 2px 2px 2px 10px;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .search-box input[type="text"] {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 5px 0;
+            font-size: 13px;
+            font-family: "SimSun", "宋体", serif;
+            width: 180px;
+            color: #1a1a1a;
+        }
+
+        .search-box input[type="text"]::placeholder {
+            color: #95a5a6;
+            font-style: italic;
+        }
+
+        .search-box button {
+            background: linear-gradient(180deg, #3498db, #2471a3);
+            border: none;
+            border-radius: 20px;
+            padding: 5px 16px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 13px;
+            font-family: "SimHei", "黑体", sans-serif;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+        }
+
+        .search-box button:hover {
+            background: linear-gradient(180deg, #e67e22, #d35400);
+            transform: scale(1.02);
+        }
+
+        /* ---- 登录按钮（复古风格） ---- */
+        .login-btn {
+            background: linear-gradient(180deg, #e67e22, #d35400);
+            border: none;
+            border-radius: 20px;
+            padding: 6px 22px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            font-family: "SimHei", "黑体", sans-serif;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+            border: 1px solid #f39c12;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(180deg, #c0392b, #922b21);
+            border-color: #e74c3c;
+            transform: scale(1.03);
+        }
+
+        /* 登录状态显示 */
+        .login-status {
+            font-size: 13px;
+            color: #1a5276;
+            font-weight: bold;
+            padding: 4px 12px;
+            background: #d4e6f1;
+            border-radius: 20px;
+            border: 1px solid #a9cce3;
+            display: none;
+            cursor: pointer;
+        }
+
+        .login-status.show {
+            display: inline-block;
+        }
+
+        .login-status:hover {
+            background: #fadbd8;
+            border-color: #e74c3c;
+        }
+
+        /* ===== 主体内容 - 表格布局 ===== */
+        .body-cell {
+            padding: 20px 25px 25px 25px;
+            background-color: #ffffff;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .content-table td {
+            vertical-align: top;
+            padding: 8px 12px;
+        }
+
+        /* ---- 左侧边栏 ---- */
+        .sidebar {
+            width: 220px;
+            background-color: #f8f9fa;
+            border: 1px solid #d5dbdb;
+            border-radius: 4px;
+            padding: 10px 12px !important;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a5276;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            font-family: "SimHei", "黑体", sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar ul li {
+            margin: 6px 0;
+            padding: 4px 0 4px 18px;
+            border-bottom: 1px dashed #e0e0e0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="%232980b9"/></svg>') left center no-repeat;
+            background-size: 10px;
+        }
+
+        .sidebar ul li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar ul li a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .sidebar ul li a:hover {
+            color: #e67e22;
+            text-decoration: underline;
+        }
+
+        /* ---- 右侧主内容 ---- */
+        .main-content {
+            padding: 0 8px 0 18px !important;
+        }
+
+        .content-block {
+            margin-bottom: 24px;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 14px 18px 16px 18px;
+            background: #fafcfe;
+        }
+
+        .content-block .block-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a5276;
+            border-left: 6px solid #f39c12;
+            padding-left: 14px;
+            margin-bottom: 12px;
+            font-family: "SimHei", "黑体", sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .content-block .block-title .more {
+            float: right;
+            font-size: 12px;
+            font-weight: normal;
+            color: #7f8c8d;
+            text-decoration: none;
+            padding-top: 4px;
+        }
+
+        .content-block .block-title .more:hover {
+            color: #e67e22;
+        }
+
+        .news-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news-list li {
+            padding: 6px 0 6px 24px;
+            border-bottom: 1px dashed #ecf0f1;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><polygon points="4,2 10,6 4,10" fill="%23e67e22"/></svg>') left center no-repeat;
+            background-size: 12px;
+            font-size: 13px;
+        }
+
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+
+        .news-list li a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .news-list li a:hover {
+            color: #e67e22;
+            text-decoration: underline;
+        }
+
+        .news-list li .date {
+            color: #95a5a6;
+            font-size: 12px;
+            float: right;
+        }
+
+        /* ---- 科室快速入口 ---- */
+        .dept-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-top: 4px;
+        }
+
+        .dept-grid a {
+            display: inline-block;
+            padding: 4px 16px;
+            background: #eaf2f8;
+            border: 1px solid #b0c4d9;
+            border-radius: 20px;
+            color: #1a5276;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.15s;
+        }
+
+        .dept-grid a:hover {
+            background: #f39c12;
+            color: #fff;
+            border-color: #d35400;
+            transform: scale(1.04);
+        }
+
+        /* ---- 专家介绍（卡片风格） ---- */
+        .expert-row {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .expert-item {
+            flex: 1 1 120px;
+            text-align: center;
+            padding: 8px 4px;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+
+        .expert-item:hover {
+            border-color: #f39c12;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .expert-item .avatar {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a5276;
+            display: block;
+            margin-bottom: 2px;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        .expert-item .name {
+            font-weight: bold;
+            font-size: 14px;
+            color: #1a5276;
+        }
+
+        .expert-item .title {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* ===== 底部版权 ===== */
+        .footer-cell {
+            background: linear-gradient(180deg, #1a252f, #0e1620);
+            padding: 18px 25px 16px 25px;
+            border-top: 4px solid #f39c12;
+            text-align: center;
+        }
+
+        .footer-cell p {
+            color: #b0c4d9;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin: 3px 0;
+        }
+
+        .footer-cell .footer-links a {
+            color: #85b8d6;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 12px;
+        }
+
+        .footer-cell .footer-links a:hover {
+            color: #f39c12;
+            text-decoration: underline;
+        }
+
+        /* ===== 登录弹窗（复古风格） ===== */
+        .login-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .login-overlay.show {
+            display: flex;
+        }
+
+        .login-modal {
+            background: #ffffff;
+            width: 400px;
+            max-width: 92%;
+            padding: 0;
+            border-radius: 8px;
+            border: 4px solid #1a5276;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: modalIn 0.25s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.90) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .login-modal .modal-header {
+            background: linear-gradient(180deg, #1a5276, #2471a3);
+            padding: 16px 24px;
+            border-bottom: 3px solid #f1c40f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .login-modal .modal-header h3 {
+            color: #fff;
+            font-size: 20px;
+            font-family: "SimHei", "黑体", sans-serif;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .login-modal .modal-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 6px;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .login-modal .modal-close:hover {
+            opacity: 1;
+            color: #f1c40f;
+        }
+
+        .login-modal .modal-body {
+            padding: 28px 32px 32px 32px;
+        }
+
+        .login-modal .form-group {
+            margin-bottom: 18px;
+        }
+
+        .login-modal .form-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            color: #1a5276;
+            margin-bottom: 4px;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        .login-modal .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #b0c4d9;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: "SimSun", "宋体", serif;
+            background: #fafcfe;
+            transition: border 0.2s;
+            outline: none;
+        }
+
+        .login-modal .form-group input:focus {
+            border-color: #f39c12;
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15);
+        }
+
+        .login-modal .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .login-modal .form-actions .login-submit {
+            background: linear-gradient(180deg, #e67e22, #d35400);
+            border: none;
+            border-radius: 6px;
+            padding: 10px 36px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            font-family: "SimHei", "黑体", sans-serif;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 1px solid #f39c12;
+            letter-spacing: 2px;
+        }
+
+        .login-modal .form-actions .login-submit:hover {
+            background: linear-gradient(180deg, #c0392b, #922b21);
+            border-color: #e74c3c;
+            transform: scale(1.02);
+        }
+
+        .login-modal .form-actions .login-msg {
+            font-size: 13px;
+            color: #e74c3c;
+            font-weight: bold;
+            min-height: 22px;
+        }
+
+        .login-modal .form-actions .login-msg.success {
+            color: #27ae60;
+        }
+
+        .login-modal .modal-footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: #95a5a6;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 14px;
+            margin-top: 6px;
+        }
+
+        /* ===== 响应式微调 ===== */
+        @media (max-width: 1020px) {
+            .main-table {
+                width: 98%;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .content-table td {
+                display: block;
+                width: 100% !important;
+                padding: 6px 0;
+            }
+            .sidebar {
+                width: 100% !important;
+                margin-bottom: 12px;
+            }
+            .main-content {
+                padding: 0 !important;
+            }
+            .header-cell .hospital-name {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+            .toolbar-inner {
+                justify-content: center;
+            }
+            .search-box input[type="text"] {
+                width: 130px;
+            }
+            .dept-grid {
+                justify-content: center;
+            }
+            .expert-row {
+                justify-content: center;
+            }
+            .expert-item {
+                flex: 0 1 100px;
+            }
+            .nav-table a {
+                padding: 8px 12px;
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-cell .hospital-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .header-cell .hospital-sub {
+                font-size: 12px;
+            }
+            .login-modal {
+                width: 96%;
+            }
+            .login-modal .modal-body {
+                padding: 20px 16px;
+            }
+            .search-box input[type="text"] {
+                width: 100px;
+            }
+            .nav-table a {
+                font-size: 11px;
+                padding: 6px 8px;
+                letter-spacing: 0;
+            }
+        }
+
+        /* ===== 仿古早的"正在建设中"gif风格装饰 ===== */
+        .retro-badge {
+            display: inline-block;
+            background: #f1c40f;
+            color: #1a252f;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 1px 10px;
+            border-radius: 3px;
+            border: 1px solid #d4ac0d;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        /* 闪烁文字（怀旧元素） */
+        .blink {
+            animation: blink 1.2s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* 小图标装饰（纯文本符号） */
+        .icon-phone::before {
+            content: "☎ ";
+        }
+        .icon-email::before {
+            content: "✉ ";
+        }
+        .icon-clock::before {
+            content: "◈ ";
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 主容器（表格布局 - 复古核心） ===== -->
+    <table class="main-table" cellpadding="0" cellspacing="0">
+        <tr>
+            <!-- 顶部：医院名称 + 标语 -->
+            <td class="header-cell">
+                <div class="hospital-name">◆ 仁爱医院</div>
+                <div class="hospital-sub">
+                    RENAI HOSPITAL
+                    <span class="retro-badge">✦ 三级甲等 ✦</span>
+                </div>
+                <div class="hospital-slogan">◇ 仁心仁术 · 关爱生命 ◇</div>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- 导航栏 -->
+            <td class="nav-cell">
+                <table class="nav-table" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td><a href="#" class="active">◆ 首页</a></td>
+                        <td><a href="#">◆ 医院介绍</a></td>
+                        <td><a href="#">◆ 科室导航</a></td>
+                        <td><a href="#">◆ 专家介绍</a></td>
+                        <td><a href="#">◆ 就医指南</a></td>
+                        <td><a href="#">◆ 在线咨询</a></td>
+                        <td><a href="#">☎ 联系我们</a></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- 工具栏：搜索 + 登录 -->
+            <td class="toolbar-cell">
+                <div class="toolbar-inner">
+                    <!-- 搜索 -->
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索科室、专家..." />
+                        <button id="searchBtn">搜索</button>
+                    </div>
+
+                    <!-- 登录按钮 + 状态 -->
+                    <button class="login-btn" id="loginOpenBtn">登录</button>
+                    <span class="login-status" id="loginStatus">◆ 已登录：<span id="loginUserDisplay">管理员</span> [点击退出]</span>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- 主体内容 -->
+            <td class="body-cell">
+                <table class="content-table" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <!-- 左侧边栏 -->
+                        <td class="sidebar">
+                            <div class="sidebar-title">◆ 快捷导航</div>
+                            <ul>
+                                <li><a href="#">◇ 预约挂号</a></li>
+                                <li><a href="#">◇ 专家门诊</a></li>
+                                <li><a href="#">◇ 体检中心</a></li>
+                                <li><a href="#">◇ 医保指南</a></li>
+                                <li><a href="#">◇ 住院须知</a></li>
+                                <li><a href="#">◇ 健康科普</a></li>
+                                <li><a href="#">◇ 投诉建议</a></li>
+                            </ul>
+
+                            <div style="margin-top: 20px; border-top: 2px dashed #d5dbdb; padding-top: 14px;">
+                                <div style="font-size: 13px; font-weight: bold; color: #1a5276;">☎ 咨询热线</div>
+                                <div style="font-size: 20px; color: #c0392b; font-weight: bold; font-family: 'Arial', sans-serif; margin: 4px 0;">400-888-9999</div>
+                                <div style="font-size: 12px; color: #7f8c8d;">周一至周日 8:00-20:00</div>
+                            </div>
+
+                            <div style="margin-top: 16px; background: #eaf2f8; padding: 10px 12px; border-radius: 4px; border: 1px solid #b0c4d9;">
+                                <div style="font-size: 13px; font-weight: bold; color: #1a5276;">◈ 门诊时间</div>
+                                <div style="font-size: 12px; color: #2c3e50;">上午 8:00 - 12:00</div>
+                                <div style="font-size: 12px; color: #2c3e50;">下午 14:00 - 17:30</div>
+                                <div style="font-size: 12px; color: #7f8c8d; margin-top: 4px;">（节假日照常）</div>
+                            </div>
+                        </td>
+
+                        <!-- 右侧主内容 -->
+                        <td class="main-content">
+                            <!-- 欢迎块 -->
+                            <div class="content-block" style="background: linear-gradient(135deg, #f0f8ff 0%, #e8f0f8 100%);">
+                                <div class="block-title">
+                                    ★ 欢迎访问仁爱医院官网
+                                    <span style="float:right; font-size:13px; font-weight:normal; color:#7f8c8d; padding-top:2px;">
+                                        最后更新：2012-03-15
+                                    </span>
+                                </div>
+                                <p style="font-size:14px; color:#2c3e50; line-height:1.8;">
+                                    仁爱医院始建于1985年，是一所集医疗、教学、科研、预防、保健于一体的
+                                    <strong style="color:#c0392b;">三级甲等</strong>综合性医院。
+                                    医院秉承 <strong style="color:#1a5276;">“仁心仁术，关爱生命”</strong> 的宗旨，
+                                    竭诚为广大患者提供优质、高效、便捷的医疗服务。
+                                    建院以来，多次获得 <span style="background:#f1c40f; padding:0 6px; border-radius:3px;">全国百姓放心医院</span> 等荣誉称号。
+                                </p>
+                            </div>
+
+                            <!-- 新闻动态 -->
+                            <div class="content-block">
+                                <div class="block-title">
+                                    ◆ 医院新闻
+                                    <a href="#" class="more">更多 →</a>
+                                </div>
+                                <ul class="news-list">
+                                    <li>
+                                        <a href="#">我院成功开展首例微创心脏搭桥手术</a>
+                                        <span class="date">2012-03-14</span>
+                                    </li>
+                                    <li>
+                                        <a href="#">春季流感高发期，专家支招科学预防</a>
+                                        <span class="date">2012-03-12</span>
+                                    </li>
+                                    <li>
+                                        <a href="#">仁爱医院志愿者服务队走进社区义诊</a>
+                                        <span class="date">2012-03-10</span>
+                                    </li>
+                                    <li>
+                                        <a href="#">引进国际先进CT设备，提升诊断水平</a>
+                                        <span class="date">2012-03-08</span>
+                                    </li>
+                                    <li>
+                                        <a href="#">庆祝“三八”妇女节，女性健康体检优惠</a>
+                                        <span class="date">2012-03-06</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- 科室快速入口 -->
+                            <div class="content-block">
+                                <div class="block-title">
+                                    ◆ 科室导航
+                                    <a href="#" class="more">全部科室 →</a>
+                                </div>
+                                <div class="dept-grid">
+                                    <a href="#">心血管内科</a>
+                                    <a href="#">呼吸内科</a>
+                                    <a href="#">消化内科</a>
+                                    <a href="#">神经内科</a>
+                                    <a href="#">普通外科</a>
+                                    <a href="#">骨科</a>
+                                    <a href="#">妇产科</a>
+                                    <a href="#">儿科</a>
+                                    <a href="#">眼科</a>
+                                    <a href="#">耳鼻喉科</a>
+                                    <a href="#">皮肤科</a>
+                                    <a href="#">中医科</a>
+                                    <a href="#">急诊科</a>
+                                    <a href="#">麻醉科</a>
+                                </div>
+                            </div>
+
+                            <!-- 专家介绍 -->
+                            <div class="content-block">
+                                <div class="block-title">
+                                    ◆ 专家风采
+                                    <a href="#" class="more">更多专家 →</a>
+                                </div>
+                                <div class="expert-row">
+                                    <div class="expert-item">
+                                        <span class="avatar">[医]</span>
+                                        <div class="name">张建国</div>
+                                        <div class="title">心血管内科 主任医师</div>
+                                    </div>
+                                    <div class="expert-item">
+                                        <span class="avatar">[医]</span>
+                                        <div class="name">李雅婷</div>
+                                        <div class="title">妇产科 主任医师</div>
+                                    </div>
+                                    <div class="expert-item">
+                                        <span class="avatar">[医]</span>
+                                        <div class="name">王振华</div>
+                                        <div class="title">骨科 副主任医师</div>
+                                    </div>
+                                    <div class="expert-item">
+                                        <span class="avatar">[医]</span>
+                                        <div class="name">陈秀兰</div>
+                                        <div class="title">儿科 主任医师</div>
+                                    </div>
+                                    <div class="expert-item">
+                                        <span class="avatar">[医]</span>
+                                        <div class="name">刘明辉</div>
+                                        <div class="title">神经内科 副主任医师</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 友情提示（复古元素） -->
+                            <div style="background:#fef9e7; border:2px solid #f1c40f; border-radius:4px; padding:10px 16px; margin-top:4px;">
+                                <span style="font-weight:bold; color:#b7950b;">※ 温馨提示：</span>
+                                <span style="color:#2c3e50; font-size:13px;">
+                                    本院实行实名制挂号，就诊请携带有效身份证件。 网上预约挂号请点击 <a href="#" style="color:#c0392b; font-weight:bold;">预约挂号</a>。
+                                    <span class="blink" style="color:#e74c3c; font-weight:bold;">★</span>
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- 底部版权 -->
+            <td class="footer-cell">
+                <p style="font-size:15px; font-weight:bold; color:#f1c40f; letter-spacing:4px;">◆ 仁爱医院 RENAI HOSPITAL</p>
+                <div class="footer-links">
+                    <a href="#">关于我们</a> | <a href="#">人才招聘</a> | <a href="#">友情链接</a> | <a href="#">网站地图</a> | <a href="#">隐私声明</a>
+                </div>
+                <p style="margin-top:8px; font-size:12px; color:#7f8c8d;">
+                    地址：北京市朝阳区仁爱路1号 &nbsp;|&nbsp; 邮编：100000 &nbsp;|&nbsp; 电话：010-8888-9999
+                </p>
+                <p style="font-size:11px; color:#5d6d7e; letter-spacing:1px; margin-top:4px;">
+                    Copyright © 2010-2012 仁爱医院 版权所有 &nbsp;|&nbsp; 京ICP备10000000号
+                    <span style="display:inline-block; margin-left:12px; background:#2c3e50; padding:0 8px; border-radius:3px; font-size:10px; color:#b0c4d9;">
+                        ▲ 访问量：1234567
+                    </span>
+                </p>
+                <p style="font-size:11px; color:#4a5a6a; margin-top:2px;">
+                    <span class="icon-phone"></span> 技术支持：仁爱网络信息中心
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ===== 登录弹窗 ===== -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <div class="modal-header">
+                <h3>◆ 用户登录</h3>
+                <button class="modal-close" id="loginCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginUsername">用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名（admin / user）" value="admin" />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码（123456）" value="123456" />
+                </div>
+                <div class="form-actions">
+                    <button class="login-submit" id="loginSubmitBtn">登 录</button>
+                    <span class="login-msg" id="loginMsg"></span>
+                </div>
+                <div class="modal-footer-note">
+                    默认账号：admin / 密码：123456 &nbsp;|&nbsp; 或 user / 123456
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JavaScript：搜索 + 登录逻辑（复古风格，纯原生） -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- DOM 引用 ----
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const loginOpenBtn = document.getElementById('loginOpenBtn');
+            const loginOverlay = document.getElementById('loginOverlay');
+            const loginCloseBtn = document.getElementById('loginCloseBtn');
+            const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+            const loginUsername = document.getElementById('loginUsername');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginMsg = document.getElementById('loginMsg');
+            const loginStatus = document.getElementById('loginStatus');
+            const loginUserDisplay = document.getElementById('loginUserDisplay');
+
+            // 当前登录状态
+            let currentUser = null;
+
+            // ---- 搜索功能 ----
+            function handleSearch() {
+                const keyword = searchInput.value.trim();
+                if (keyword === '') {
+                    alert('◆ 请输入搜索关键词！\n（例如：内科、张建国、挂号...）');
+                    return;
+                }
+
+                // 模拟搜索跳转（2010风格alert提示）
+                alert('◆ 正在搜索：“' + keyword + '”\n\n' +
+                    '■ 为您找到相关结果 3 条：\n' +
+                    '1. 心血管内科 - 专家门诊\n' +
+                    '2. 张建国 主任医师\n' +
+                    '3. 预约挂号流程指南\n\n' +
+                    '※ 提示：搜索结果页即将上线，敬请期待！');
+
+                // 给输入框加一点小反馈
+                searchInput.style.borderColor = '#f39c12';
+                setTimeout(function() {
+                    searchInput.style.borderColor = '';
+                }, 600);
+            }
+
+            searchBtn.addEventListener('click', handleSearch);
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSearch();
+                }
+            });
+
+            // ---- 登录弹窗控制 ----
+            function openLogin() {
+                loginOverlay.classList.add('show');
+                loginMsg.textContent = '';
+                loginMsg.className = 'login-msg';
+                setTimeout(function() {
+                    loginUsername.focus();
+                }, 150);
+                if (currentUser) {
+                    loginUsername.value = currentUser;
+                    loginPassword.value = '123456';
+                }
+            }
+
+            function closeLogin() {
+                loginOverlay.classList.remove('show');
+                loginMsg.textContent = '';
+                loginMsg.className = 'login-msg';
+            }
+
+            loginOpenBtn.addEventListener('click', openLogin);
+            loginCloseBtn.addEventListener('click', closeLogin);
+
+            loginOverlay.addEventListener('click', function(e) {
+                if (e.target === loginOverlay) {
+                    closeLogin();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && loginOverlay.classList.contains('show')) {
+                    closeLogin();
+                }
+            });
+
+            // ---- 登录提交 ----
+            function doLogin() {
+                const username = loginUsername.value.trim();
+                const password = loginPassword.value.trim();
+
+                const validUsers = {
+                    'admin': '123456',
+                    'user': '123456',
+                    'zhang': '123456',
+                    'li': '123456'
+                };
+
+                if (username === '') {
+                    loginMsg.textContent = '◆ 请输入用户名';
+                    loginMsg.className = 'login-msg';
+                    return;
+                }
+
+                if (password === '') {
+                    loginMsg.textContent = '◆ 请输入密码';
+                    loginMsg.className = 'login-msg';
+                    return;
+                }
+
+                if (validUsers[username] && validUsers[username] === password) {
+                    currentUser = username;
+                    loginMsg.textContent = '◆ 登录成功！欢迎回来，' + username + '！';
+                    loginMsg.className = 'login-msg success';
+
+                    loginStatus.classList.add('show');
+                    loginUserDisplay.textContent = username;
+
+                    setTimeout(function() {
+                        closeLogin();
+                        loginOpenBtn.textContent = '◆ ' + username;
+                        loginOpenBtn.style.background = 'linear-gradient(180deg, #27ae60, #1e8449)';
+                        loginOpenBtn.style.borderColor = '#2ecc71';
+                    }, 600);
+
+                } else {
+                    loginMsg.textContent = '◆ 用户名或密码错误，请重试！';
+                    loginMsg.className = 'login-msg';
+                    loginPassword.value = '';
+                    loginPassword.focus();
+                    const modal = document.querySelector('.login-modal');
+                    modal.style.animation = 'none';
+                    setTimeout(function() {
+                        modal.style.animation = 'modalIn 0.25s ease-out';
+                    }, 10);
+                }
+            }
+
+            loginSubmitBtn.addEventListener('click', doLogin);
+            loginPassword.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    doLogin();
+                }
+            });
+            loginUsername.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    loginPassword.focus();
+                }
+            });
+
+            // ---- 退出登录（点击状态栏） ----
+            loginStatus.addEventListener('click', function() {
+                if (currentUser) {
+                    if (confirm('◆ 确认退出登录吗？')) {
+                        currentUser = null;
+                        loginStatus.classList.remove('show');
+                        loginOpenBtn.textContent = '登录';
+                        loginOpenBtn.style.background = '';
+                        loginOpenBtn.style.borderColor = '';
+                        alert('◆ 您已安全退出。');
+                    }
+                }
+            });
+
+            // ---- 模拟默认登录状态（便于演示） ----
+            (function defaultLogin() {
+                currentUser = 'admin';
+                loginStatus.classList.add('show');
+                loginUserDisplay.textContent = 'admin';
+                loginOpenBtn.textContent = '◆ admin';
+                loginOpenBtn.style.background = 'linear-gradient(180deg, #27ae60, #1e8449)';
+                loginOpenBtn.style.borderColor = '#2ecc71';
+            })();
+
+            // ---- 控制台提示（怀旧） ----
+            console.log('%c◆ 仁爱医院 官方网站 v2.0', 'font-size:20px; font-weight:bold; color:#1a5276;');
+            console.log('%c◈ 2010-2012 复古风格 · 版权所有', 'font-size:13px; color:#7f8c8d;');
+            console.log('%c◆ 默认账号: admin / 123456', 'font-size:13px; color:#e67e22;');
+
+            // 双击底部年份返回顶部（怀旧小彩蛋）
+            document.querySelector('.footer-cell p:first-child')?.addEventListener('dblclick', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                alert('◆ 仁爱医院 · 用心服务每一天！');
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

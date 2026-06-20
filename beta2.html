@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>XX市第一人民医院 - 官方网站 (2010版)</title>
+    <style>
+        /* 核心重置与全局样式：宋体、小字号、无平滑字体 */
+        body {
+            font-family: "宋体", SimSun, Arial, sans-serif;
+            font-size: 12px;
+            background-color: #f2f7fb;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        ul, li { list-style: none; padding: 0; margin: 0; }
+        a { text-decoration: none; color: #004499; }
+        a:hover { text-decoration: underline; color: #ff0000; }
+        
+        /* 经典 960px 居中容器 */
+        .container {
+            width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #b3d1eb;
+        }
+
+        /* 顶部 Header */
+        .header {
+            height: 90px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="90"><rect width="1" height="90" fill="%23e3f0fb"/></svg>') repeat-x;
+            padding: 10px 20px;
+            position: relative;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #004499;
+            line-height: 50px;
+            float: left;
+            font-family: "黑体", SimHei;
+        }
+        .logo span { color: #cc0000; font-size: 32px; }
+
+        /* 顶部登录与搜索区 */
+        .top-tools {
+            float: right;
+            text-align: right;
+            margin-top: 10px;
+        }
+        .login-box, .search-box {
+            border: 1px solid #99c0e5;
+            background-color: #eef6fc;
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+        .top-tools input[type="text"], .top-tools input[type="password"] {
+            border: 1px solid #7aaadd;
+            width: 100px;
+            height: 18px;
+            font-size: 12px;
+        }
+        .top-tools button {
+            border: 1px solid #004499;
+            background-color: #0055aa;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* 纯色方块导航栏 */
+        .nav {
+            background-color: #0055aa;
+            height: 35px;
+            line-height: 35px;
+        }
+        .nav li {
+            float: left;
+            border-right: 1px solid #003388;
+        }
+        .nav li a {
+            display: block;
+            padding: 0 30px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .nav li a:hover {
+            background-color: #003388;
+            text-decoration: none;
+        }
+
+        /* 充满年代感的 Marquee 滚动条 */
+        .notice-bar {
+            border-bottom: 1px dashed #cccccc;
+            padding: 5px 10px;
+            color: #ff0000;
+            font-weight: bold;
+            background-color: #fffbdd;
+        }
+
+        /* 主体内容区布局 */
+        .main {
+            padding: 10px;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 230px;
+            float: left;
+        }
+        .content {
+            width: 700px;
+            float: right;
+        }
+
+        /* 经典带边框的侧边栏模块 */
+        .box {
+            border: 1px solid #b3d1eb;
+            margin-bottom: 10px;
+        }
+        .box-title {
+            background-color: #e3f0fb;
+            color: #004499;
+            font-weight: bold;
+            padding: 8px;
+            border-bottom: 1px solid #b3d1eb;
+        }
+        .box-content {
+            padding: 10px;
+            line-height: 24px;
+        }
+        .box-content ul li {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="%23004499"/></svg>') no-repeat 0 10px;
+            padding-left: 10px;
+        }
+
+        /* 底部版权信息 */
+        .footer {
+            text-align: center;
+            border-top: 2px solid #0055aa;
+            padding: 20px 0;
+            background-color: #e3f0fb;
+            line-height: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo"><span>+</span> XX市第一人民医院</div>
+        
+        <div class="top-tools">
+            <div class="login-box">
+                患者登录：
+                <input type="text" placeholder="就诊卡号/用户名">
+                <input type="password" placeholder="密码">
+                <button>登录</button>
+                <a href="#">注册</a>
+            </div>
+            <div class="search-box">
+                站内搜索：
+                <input type="text" placeholder="输入科室/医生姓名">
+                <button>查找</button>
+            </div>
+        </div>
+        <div style="clear:both;"></div>
+    </div>
+
+    <ul class="nav">
+        <li><a href="#">网站首页</a></li>
+        <li><a href="#">医院概况</a></li>
+        <li><a href="#">科室导航</a></li>
+        <li><a href="#">专家门诊</a></li>
+        <li><a href="#">就医指南</a></li>
+        <li><a href="#">党建工作</a></li>
+        <li><a href="#">联系我们</a></li>
+    </ul>
+
+    <div class="notice-bar">
+        <marquee scrollamount="3">
+            【最新公告】热烈庆祝我院引进最新型核磁共振设备！ *** 预防春季流感，请广大市民注意开窗通风。 *** 专家门诊排班表已更新，请点击左侧栏目查看。
+        </marquee>
+    </div>
+
+    <div class="main">
+        <div class="sidebar">
+            <div class="box">
+                <div class="box-title">快速通道</div>
+                <div class="box-content">
+                    <ul>
+                        <li><a href="#">门诊排班查询</a></li>
+                        <li><a href="#">检验报告打印指南</a></li>
+                        <li><a href="#">医保政策解读</a></li>
+                        <li><a href="#">健康体检套餐</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-title">重点专科</div>
+                <div class="box-content">
+                    <ul>
+                        <li><a href="#">心血管内科</a></li>
+                        <li><a href="#">神经外科</a></li>
+                        <li><a href="#">骨科微创中心</a></li>
+                        <li><a href="#">妇产科</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="box">
+                <div class="box-title" style="display:flex; justify-content:space-between;">
+                    <span>医院新闻</span>
+                    <a href="#" style="font-size:12px; font-weight:normal;">更多&gt;&gt;</a>
+                </div>
+                <div class="box-content">
+                    <ul>
+                        <li><span style="float:right; color:#999;">[2010-08-12]</span><a href="#">市领导一行莅临我院视察指导工作</a></li>
+                        <li><span style="float:right; color:#999;">[2010-08-05]</span><a href="#">我院成功举办全省心血管学术交流研讨会</a></li>
+                        <li><span style="float:right; color:#999;">[2010-07-28]</span><a href="#">关于防范夏季肠道传染病的健康提示</a></li>
+                        <li><span style="float:right; color:#999;">[2010-07-15]</span><a href="#">门诊大厅增设自助挂号机，减少排队时间</a></li>
+                        <li><span style="float:right; color:#999;">[2010-07-01]</span><a href="#">热烈庆祝建党89周年，我院开展义诊活动</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-title">医院简介</div>
+                <div class="box-content" style="text-indent:24px;">
+                    XX市第一人民医院始建于19XX年，是一所集医疗、教学、科研、预防保健为一体的大型综合性三级甲等医院。医院占地面积X万平方米，开放床位XXXX张。现有职工XXXX余人，其中高级职称XXX人。
+                    医院坚持“以人为本，救死扶伤”的办院宗旨，竭诚为广大人民群众提供优质的医疗服务... <a href="#">[详细介绍]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        版权所有 &copy; 2010 XX市第一人民医院 All Rights Reserved.<br>
+        地址：XX市XX区人民路88号 邮编：123456 急救电话：120 传真：010-12345678<br>
+        建议使用 IE6.0 以上版本浏览器，1024*768分辨率浏览本站 <br>
+        ICP备案号：京ICP备XXXXXXXX号 
+    </div>
+</div>
+
+</body>
+</html>
